@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Week 3 - Java OOP: Inheritance, Polymorphism, Encapsulation, Interfaces & Abstract Classes</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Master Java OOP pillars: inheritance, polymorphism, encapsulation. Learn abstract classes, interfaces, method overriding, and advanced object-oriented programming concepts with examples." />
+    <meta name="keywords" content="Java inheritance, Java polymorphism, Java encapsulation, Java interfaces, Java abstract classes, OOP Java, method overriding, method overloading, Java abstraction, interface vs abstract class, Java design patterns, object-oriented programming Java" />
+    <meta name="author" content="Protik The DEV" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://protikthedev.github.io/javaDocs/week-3/" />
+    <meta property="og:title" content="Week 3 - Java OOP: Inheritance, Polymorphism & Interfaces" />
+    <meta property="og:description" content="Deep dive into Java OOP concepts: inheritance, polymorphism, encapsulation, abstract classes, and interfaces with real-world examples." />
+    <meta property="og:image" content="https://javadocs.protik.dev/favicon.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Java Documentation - Week 3 OOP" />
+    <meta property="og:article:author" content="Protik The DEV" />
+    <meta property="og:article:section" content="Java OOP" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://protikthedev.github.io/javaDocs/week-3/" />
+    <meta name="twitter:title" content="Week 3 - Java OOP Pillars" />
+    <meta name="twitter:description" content="Master inheritance, polymorphism, encapsulation, interfaces, and abstract classes in Java." />
+    <meta name="twitter:image" content="https://javadocs.protik.dev/favicon.png" />
+    <meta name="twitter:image:alt" content="Java Documentation - Week 3 OOP" />
+    <meta name="twitter:creator" content="@protikthedev" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://protikthedev.github.io/javaDocs/week-3/" />
+    
+    <link rel="shortcut icon" href="../favicon.png" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet" />
+
+    <!-- FontAwesome JS-->
+    <script defer src="../assets/fontawesome/js/all.min.js"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css" />
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css" />
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TCN8REREGW"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-TCN8REREGW');
+    </script>
+</head>
+
+<body>
+
+    <header class="header fixed-top">
+        <div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+                    <button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none"
+                        type="button">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <div class="site-logo">
+                        <a class="navbar-brand" href="index.html"><img class="logo-icon me-2" src="../favicon.png"
+                                alt="logo" width="50px" /><span class="logo-text">Java <span
+                                    class="text-alt">Documentation</span></span></a>
+                    </div>
+                </div>
+                <!--//docs-logo-wrapper-->
+                <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+                    <!-- Include Lunr.js -->
+                    <script src="https://unpkg.com/lunr/lunr.js"></script>
+                    <!-- Your search form -->
+                    <div class="top-search-box d-none d-lg-flex">
+                        <form class="search-form" id="searchForm">
+                            <input type="text" placeholder="Search the docs..." name="search"
+                                class="form-control search-input" id="searchInput" />
+                            <button type="submit" class="btn search-btn" value="Search">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+                        <li class="list-inline-item">
+                            <a href="https://github.com/protik-das-utso" target="_blank"><i
+                                    class="fa-brands fa-github fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="https://t.me/protikthedev" target="_blank"><i
+                                    class="fa-brands fa-telegram fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="http://facebook.com/protikthedeveloper" target="_blank"><i
+                                    class="fa-brands fa-facebook fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="https://www.youtube.com/@protikthedev" target="_blank"><i
+                                    class="fa-brands fa-youtube fa-fw"></i></a>
+                        </li>
+                    </ul>
+                    <!--//social-list-->
+                    <a href="https://t.me/protikthedev" target="_blank" class="btn btn-primary d-none d-lg-flex">Join
+                        Telegram</a>
+                </div>
+                <!--//docs-top-utilities-->
+            </div>
+            <!--//container-->
+        </div>
+        <!--//branding-->
+    </header>
+    <!--//header-->
+
+    <div class="docs-wrapper">
+
+        <div id="docs-sidebar" class="docs-sidebar">
+            <div class="top-search-box d-lg-none p-3">
+                <form class="search-form">
+                    <input type="text" placeholder="Search the docs..." name="search"
+                        class="form-control search-input" />
+                    <button type="submit" class="btn search-btn" value="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+            <nav id="docs-nav" class="docs-nav navbar">
+                <ul class="section-items list-unstyled nav flex-column pb-3">
+                    <li class="nav-item section-title">
+                        <a class="nav-link" href="../week-1/"><span class="theme-icon-holder me-2"><i
+                                    class="fas fa-angle-right"></i></span>Week 1</a>
+                    </li>
+                    <li class="nav-item section-title">
+                        <a class="nav-link" href="../week-2/"><span class="theme-icon-holder me-2"><i
+                                    class="fas fa-angle-right"></i></span>Week 2</a>
+                    </li>
+                    <li class="nav-item section-title mt-3">
+                        <a class="nav-link active" href="#week-3"><span class="theme-icon-holder me-2"><i
+                                    class="fas fa-arrow-down"></i></span>Week 3</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-3-1" b style="color: red;">Class 7 - Recording</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-3-2">Inheritance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-3-3">Polymorphism</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-3-4">Encapsulation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-3-5" b style="color: red;">Class 8 - Recording</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-3-6">Abstract Classes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-3-7">Interfaces</a>
+                    </li>
+
+                    <li class="nav-item section-title">
+                        <a class="nav-link" href="../week-4/"><span class="theme-icon-holder me-2"><i
+                                    class="fas fa-angle-right"></i></span>Week 4</a>
+                    </li>
+
+                </ul>
+            </nav>
+            <!--//docs-nav-->
+        </div>
+
+
+        <!--//docs-sidebar-->
+        <div class="docs-content">
+            <div class="container">
+                <article class="docs-article" id="week-3">
+                    <header class="docs-header">
+                        <h1 class="docs-heading">Week 3 - OOP Pillars & Advanced Concepts</h1>
+                        <!-- Search Results -->
+                        <div id="searchResults"></div>
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+                                if (typeof lunr === 'undefined') {
+                                    console.error('Lunr.js not found. Load https://unpkg.com/lunr/lunr.js before this script.');
+                                    return;
+                                }
+
+                                // ----------------------------
+                                // 1) Utilities
+                                // ----------------------------
+                                const scope = document.querySelector('.docs-content') || document;
+                                const isHeading = n => n && /^H[1-6]$/.test(n.tagName);
+                                const levelBoost = { H1: 12, H2: 8, H3: 5, H4: 3, H5: 2 };
+
+                                // Normalize for case/diacritics to keep searching standard & user-friendly
+                                const normalize = s =>
+                                    (s || '')
+                                        .normalize('NFKD')
+                                        .replace(/[\u0300-\u036f]/g, '')   // strip accents
+                                        .replace(/\s+/g, ' ')
+                                        .trim();
+
+                                function snippetFrom(el, limit = 260) {
+                                    let txt = '';
+                                    let n = el.nextElementSibling;
+                                    while (n && txt.length < limit) {
+                                        if (n.nodeType === 1) {
+                                            if (isHeading(n)) break;
+                                            txt += (n.textContent || '') + ' ';
+                                        }
+                                        n = n.nextElementSibling;
+                                    }
+                                    return txt.trim().substring(0, limit);
+                                }
+
+                                // ----------------------------
+                                // 2) Collect headings and build index
+                                // ----------------------------
+                                const headings = Array.from(scope.querySelectorAll('h1.docs-heading, h2, h3'));
+                                const docs = headings.map((h, i) => {
+                                    const id = h.id || `heading-${i}`;
+                                    if (!h.id) h.id = id;
+
+                                    const level = parseInt(h.tagName[1]);
+                                    const title = h.textContent || '';
+                                    const snippet = snippetFrom(h);
+
+                                    return {
+                                        id,
+                                        title: normalize(title),
+                                        snippet: normalize(snippet),
+                                        level,
+                                        element: h
+                                    };
+                                });
+
+                                if (docs.length === 0) {
+                                    console.warn('No h1.docs-heading, h2, or h3 found to index.');
+                                    return;
+                                }
+
+                                // Build Lunr index
+                                const idx = lunr(function () {
+                                    this.ref('id');
+                                    this.field('title', { boost: 10 });
+                                    this.field('snippet', { boost: 1 });
+                                    docs.forEach(doc => this.add(doc));
+                                });
+
+                                // ----------------------------
+                                // 3) Search functionality
+                                // ----------------------------
+                                function performSearch(query) {
+                                    if (!query.trim()) {
+                                        document.getElementById('searchResults').innerHTML = '';
+                                        return;
+                                    }
+
+                                    const results = idx.search(query);
+                                    const resultsContainer = document.getElementById('searchResults');
+
+                                    if (results.length === 0) {
+                                        resultsContainer.innerHTML = '<div class="alert alert-info">No results found.</div>';
+                                        return;
+                                    }
+
+                                    const html = results.slice(0, 10).map(result => {
+                                        const doc = docs.find(d => d.id === result.ref);
+                                        if (!doc) return '';
+
+                                        const boost = levelBoost[`H${doc.level}`] || 1;
+                                        const adjustedScore = (result.score * boost).toFixed(2);
+
+                                        return `
+                                            <div class="search-result" style="margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                                                <h5><a href="#${doc.id}" style="text-decoration: none;">${doc.element.textContent}</a></h5>
+                                                <p style="margin: 5px 0; color: #666; font-size: 0.9em;">${doc.snippet}</p>
+                                                <small style="color: #999;">Score: ${adjustedScore} | Level: H${doc.level}</small>
+                                            </div>
+                                        `;
+                                    }).join('');
+
+                                    resultsContainer.innerHTML = html;
+                                }
+
+                                // ----------------------------
+                                // 4) Attach to search inputs
+                                // ----------------------------
+                                const searchInputs = document.querySelectorAll('.search-input');
+                                searchInputs.forEach(input => {
+                                    input.addEventListener('input', e => performSearch(e.target.value));
+                                });
+
+                                console.log(`Lunr index built with ${docs.length} headings.`);
+                            });
+                        </script>
+                    </header>
+
+                    <section class="docs-section" id="item-3-1">
+                        <h1 class="docs-heading">
+                            Class 7 - Recording
+                        </h1>
+                        <a href="https://www.youtube.com/watch?v=ee7LEseToqA" target="_blank" class="full-width-btn">
+                            ▶ Watch Video
+                        </a>
+                    </section>
+
+                    <!-- Inheritance -->
+                    <section class="docs-section" id="item-3-2">
+                        <h2>Inheritance in Java</h2>
+                        <p>Inheritance allows a subclass to acquire the properties and behaviors of a superclass. It
+                            promotes code reusability and method overriding.</p>
+
+                        <h3>Example:</h3>
+                        <pre>
+<code>
+class Animal {
+    void sound() {
+        System.out.println("Animals make sounds");
+    }
+}
+
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.sound(); // Output: Dog barks
+    }
+}
+</code>
+        </pre>
+
+                        <h3>Important Points:</h3>
+                        <ul>
+                            <li>Java does not support multiple inheritance with classes.</li>
+                            <li>All classes inherit from the Object class.</li>
+                            <li>Use <code>super</code> to access parent methods or constructors.</li>
+                        </ul>
+
+                        <h3>Related Exceptions:</h3>
+                        <pre>
+<code>
+// ClassCastException example
+Animal a = new Animal();
+Dog d = (Dog) a; // Throws ClassCastException
+</code>
+        </pre>
+                    </section>
+
+                    <!-- Polymorphism -->
+                    <section class="docs-section" id="item-3-3">
+                        <h2>Polymorphism in Java</h2>
+                        <p>Polymorphism means one interface, many implementations. It allows methods to behave
+                            differently based on the object.</p>
+
+                        <h3>1. Compile-time Polymorphism (Method Overloading)</h3>
+                        <pre>
+<code>
+class MathOps {
+    int add(int a, int b) { return a + b; }
+    double add(double a, double b) { return a + b; }
+}
+</code>
+        </pre>
+
+                        <h3>2. Runtime Polymorphism (Method Overriding)</h3>
+                        <pre>
+<code>
+class Bird {
+    void fly() {
+        System.out.println("Bird is flying");
+    }
+}
+
+class Eagle extends Bird {
+    void fly() {
+        System.out.println("Eagle flies high");
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Bird b = new Eagle();
+        b.fly(); // Output: Eagle flies high
+    }
+}
+</code>
+        </pre>
+
+                        <h3>Important Points:</h3>
+                        <ul>
+                            <li>Method overloading is resolved at compile-time.</li>
+                            <li>Method overriding is resolved at runtime.</li>
+                            <li>Overridden methods must have the same signature.</li>
+                            <li>Return type can be covariant (subtype allowed).</li>
+                        </ul>
+
+                        <h3>Related Exceptions:</h3>
+                        <pre>
+<code>
+// Wrong downcasting -> ClassCastException
+Bird b = new Bird();
+Eagle e = (Eagle) b; // Throws ClassCastException
+</code>
+        </pre>
+                    </section>
+
+                    <!-- Encapsulation -->
+                    <section class="docs-section" id="item-3-4">
+                        <h2>Encapsulation in Java</h2>
+                        <p>Encapsulation wraps data (variables) and methods within a class and protects them from
+                            unauthorized access using private access modifiers.</p>
+
+                        <h3>Example:</h3>
+                        <pre>
+<code>
+class Student {
+    private String name;
+    private int age;
+
+    public String getName() { return name; }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getAge() { return age; }
+
+    public void setAge(int age) {
+        if (age > 0) {
+            this.age = age;
+        } else {
+            System.out.println("Invalid age");
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s = new Student();
+        s.setName("John");
+        s.setAge(20);
+
+        System.out.println(s.getName());
+        System.out.println(s.getAge());
+    }
+}
+</code>
+        </pre>
+
+                        <h3>Important Points:</h3>
+                        <ul>
+                            <li>Use private variables and public getters/setters.</li>
+                            <li>Encapsulation protects data and enables validation.</li>
+                            <li>Improves maintainability and flexibility.</li>
+                        </ul>
+
+                        <h3>Related Exceptions:</h3>
+                        <pre>
+<code>
+// Custom exception in setter
+public void setAge(int age) {
+    if (age <= 0) {
+        throw new IllegalArgumentException("Age must be positive");
+    }
+    this.age = age;
+}
+</code>
+        </pre>
+                    </section>
+
+                    <section class="docs-section" id="item-3-5">
+                        <h1 class="docs-heading">
+                            Class 8 - Recording
+                        </h1>
+                        <a href="https://www.youtube.com/watch?v=WTYWRHlE75E" target="_blank" class="full-width-btn">
+                            ▶ Watch Video
+                        </a>
+                    </section>
+
+                    <!-- Abstract Classes -->
+                    <section class="docs-section" id="item-3-6">
+                        <h2>Abstract Classes in Java</h2>
+                        <p><strong>Abstract classes</strong> are classes that cannot be instantiated directly. They
+                            serve as blueprints for other classes and can contain both abstract and concrete methods.
+                        </p>
+
+                        <h3>What is an Abstract Class?</h3>
+                        <p>
+                            An abstract class is declared with the <code>abstract</code> keyword. It can have:
+                        </p>
+                        <ul>
+                            <li>Abstract methods (without body)</li>
+                            <li>Concrete methods (with body)</li>
+                            <li>Instance variables</li>
+                            <li>Constructors</li>
+                        </ul>
+
+                        <h3>Example: Basic Abstract Class</h3>
+                        <pre>
+<code>
+abstract class Vehicle {
+    // abstract method (no body)
+    abstract void start();
+    abstract void stop();
+
+    // concrete method
+    void honk() {
+        System.out.println("Beep Beep!");
+    }
+}
+
+class Car extends Vehicle {
+    @Override
+    void start() {
+        System.out.println("Car engine started");
+    }
+
+    @Override
+    void stop() {
+        System.out.println("Car stopped");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Vehicle v = new Vehicle();  // ❌ Compile Error: Cannot instantiate abstract class
+        
+        Car car = new Car();
+        car.start();  // Output: Car engine started
+        car.honk();   // Output: Beep Beep!
+        car.stop();   // Output: Car stopped
+    }
+}
+</code>
+        </pre>
+
+                        <h3>Real-World Use Case</h3>
+                        <p>
+                            Imagine a payment system. The <strong>Payment</strong> class is abstract because different
+                            payment methods work differently:
+                        </p>
+                        <pre>
+<code>
+abstract class Payment {
+    abstract void processPayment(double amount);
+    abstract void refund();
+
+    void printReceipt() {
+        System.out.println("--- Receipt ---");
+    }
+}
+
+class CreditCardPayment extends Payment {
+    @Override
+    void processPayment(double amount) {
+        System.out.println("Processing credit card payment: $" + amount);
+    }
+
+    @Override
+    void refund() {
+        System.out.println("Refunding to credit card");
+    }
+}
+
+class UPIPayment extends Payment {
+    @Override
+    void processPayment(double amount) {
+        System.out.println("Processing UPI payment: $" + amount);
+    }
+
+    @Override
+    void refund() {
+        System.out.println("Refunding UPI amount");
+    }
+}
+</code>
+        </pre>
+
+                        <h3>Key Points:</h3>
+                        <ul>
+                            <li>Cannot create instance of abstract class</li>
+                            <li>Subclass MUST override all abstract methods</li>
+                            <li>A subclass can also be abstract (doesn't need to implement all methods)</li>
+                            <li>Abstract classes can have constructors (for initialization)</li>
+                            <li>Use abstract classes for "IS-A" relationships</li>
+                        </ul>
+
+                        <h3>Abstract Class vs Concrete Class</h3>
+                        <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; margin: 15px 0;">
+                            <tr style="background-color: #f0f0f0;">
+                                <th>Feature</th>
+                                <th>Abstract Class</th>
+                                <th>Concrete Class</th>
+                            </tr>
+                            <tr>
+                                <td>Can Instantiate</td>
+                                <td>No</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td>Can have abstract methods</td>
+                                <td>Yes</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td>Can have concrete methods</td>
+                                <td>Yes</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td>Constructor</td>
+                                <td>Yes</td>
+                                <td>Yes</td>
+                            </tr>
+                        </table>
+                    </section>
+
+                    <!-- Interfaces -->
+                    <section class="docs-section" id="item-3-7">
+                        <h2>Interfaces in Java</h2>
+                        <p><strong>Interfaces</strong> are contracts that define what methods a class must implement.
+                            They promote loose coupling and multiple inheritance of behavior.</p>
+
+                        <h3>What is an Interface?</h3>
+                        <p>
+                            An interface is a blueprint of a class. It contains only abstract methods and constants
+                            (before Java 8).
+                            From Java 8 onwards, interfaces can have <strong>default methods</strong> and <strong>static
+                                methods</strong>.
+                        </p>
+
+                        <h3>Example: Basic Interface</h3>
+                        <pre>
+<code>
+interface Animal {
+    void eat();
+    void sleep();
+}
+
+class Dog implements Animal {
+    @Override
+    public void eat() {
+        System.out.println("Dog is eating");
+    }
+
+    @Override
+    public void sleep() {
+        System.out.println("Dog is sleeping");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Animal a = new Animal();  // ❌ Compile Error: Cannot instantiate interface
+        
+        Dog dog = new Dog();
+        dog.eat();    // Output: Dog is eating
+        dog.sleep();  // Output: Dog is sleeping
+    }
+}
+</code>
+        </pre>
+
+                        <h3>Real-World Use Case: Multiple Implementations</h3>
+                        <pre>
+<code>
+interface Drawable {
+    void draw();
+}
+
+class Circle implements Drawable {
+    @Override
+    public void draw() {
+        System.out.println("Drawing a circle");
+    }
+}
+
+class Rectangle implements Drawable {
+    @Override
+    public void draw() {
+        System.out.println("Drawing a rectangle");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Drawable c = new Circle();
+        Drawable r = new Rectangle();
+
+        c.draw();  // Output: Drawing a circle
+        r.draw();  // Output: Drawing a rectangle
+    }
+}
+</code>
+        </pre>
+
+                        <h3>Multiple Inheritance with Interfaces</h3>
+                        <p>
+                            A class can implement multiple interfaces, allowing multiple inheritance:
+                        </p>
+                        <pre>
+<code>
+interface Flyable {
+    void fly();
+}
+
+interface Swimmable {
+    void swim();
+}
+
+class Duck implements Flyable, Swimmable {
+    @Override
+    public void fly() {
+        System.out.println("Duck is flying");
+    }
+
+    @Override
+    public void swim() {
+        System.out.println("Duck is swimming");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Duck duck = new Duck();
+        duck.fly();    // Output: Duck is flying
+        duck.swim();   // Output: Duck is swimming
+    }
+}
+</code>
+        </pre>
+
+                        <h3>Default Methods (Java 8+)</h3>
+                        <p>Interfaces can now have concrete methods with the <code>default</code> keyword:</p>
+                        <pre>
+<code>
+interface Logger {
+    void log(String msg);
+
+    default void logInfo(String msg) {
+        System.out.println("[INFO] " + msg);
+    }
+}
+
+class ConsoleLogger implements Logger {
+    @Override
+    public void log(String msg) {
+        System.out.println("Console: " + msg);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Logger logger = new ConsoleLogger();
+        logger.log("Hello");        // Output: Console: Hello
+        logger.logInfo("Info msg");  // Output: [INFO] Info msg
+    }
+}
+</code>
+        </pre>
+
+                        <h3>Static Methods in Interfaces (Java 8+)</h3>
+                        <pre>
+<code>
+interface MathOps {
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+    static int multiply(int a, int b) {
+        return a * b;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(MathOps.add(5, 3));        // Output: 8
+        System.out.println(MathOps.multiply(5, 3));   // Output: 15
+    }
+}
+</code>
+        </pre>
+
+                        <h3>Key Points:</h3>
+                        <ul>
+                            <li>A class can implement multiple interfaces</li>
+                            <li>An interface can extend other interfaces</li>
+                            <li>All methods in interface are public and abstract (by default)</li>
+                            <li>From Java 8: interfaces can have default and static methods</li>
+                            <li>Use interfaces for "HAS-A" or "CAN-DO" relationships</li>
+                            <li>Interfaces support loose coupling and flexibility</li>
+                        </ul>
+
+                        <h3>Abstract Class vs Interface</h3>
+                        <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; margin: 15px 0;">
+                            <tr style="background-color: #f0f0f0;">
+                                <th>Feature</th>
+                                <th>Abstract Class</th>
+                                <th>Interface</th>
+                            </tr>
+                            <tr>
+                                <td>Multiple Inheritance</td>
+                                <td>No (single)</td>
+                                <td>Yes (multiple)</td>
+                            </tr>
+                            <tr>
+                                <td>Access Modifiers</td>
+                                <td>public, private, protected</td>
+                                <td>public (implicit)</td>
+                            </tr>
+                            <tr>
+                                <td>Constructor</td>
+                                <td>Yes</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td>Instance Variables</td>
+                                <td>Yes (any type)</td>
+                                <td>Only constants</td>
+                            </tr>
+                            <tr>
+                                <td>When to Use</td>
+                                <td>IS-A relationship</td>
+                                <td>CAN-DO relationship</td>
+                            </tr>
+                        </table>
+
+                        <h3>When to Use What?</h3>
+                        <ul>
+                            <li><strong>Abstract Class:</strong> When classes share common code and state</li>
+                            <li><strong>Interface:</strong> When defining behavior contract for unrelated classes</li>
+                            <li><strong>Both:</strong> Abstract class can implement multiple interfaces</li>
+                        </ul>
+                    </section>
+
+                </article>
+                <!--//docs-article-->
+
+            </div>
+            <!--//container-->
+        </div>
+        <!--//docs-content-->
+
+    </div>
+    <!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+
+</body>
+
+</html>

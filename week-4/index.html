@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Week 4 - Java Collections Framework: List, Set, Map | ArrayList, HashMap Tutorial</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Complete guide to Java Collections Framework covering List (ArrayList, LinkedList), Set (HashSet, TreeSet), and Map (HashMap, TreeMap). Learn data structures with examples and best practices." />
+    <meta name="keywords" content="Java collections, Java ArrayList, Java HashMap, Java HashSet, Java LinkedList, Java TreeMap, Java TreeSet, List Java, Set Java, Map Java, Collections Framework, Java data structures, ArrayList vs LinkedList, HashMap tutorial, Java collection methods" />
+    <meta name="author" content="Protik The DEV" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://protikthedev.github.io/javaDocs/week-4/" />
+    <meta property="og:title" content="Week 4 - Java Collections: List, Set, Map Tutorial" />
+    <meta property="og:description" content="Master Java Collections Framework: ArrayList, HashMap, HashSet, LinkedList, TreeMap, and more. Complete guide with examples and performance tips." />
+    <meta property="og:image" content="https://javadocs.protik.dev/favicon.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Java Documentation - Week 4 Collections" />
+    <meta property="og:article:author" content="Protik The DEV" />
+    <meta property="og:article:section" content="Java Collections" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://protikthedev.github.io/javaDocs/week-4/" />
+    <meta name="twitter:title" content="Week 4 - Java Collections Framework" />
+    <meta name="twitter:description" content="Learn Java Collections: ArrayList, HashMap, HashSet, and more data structures with practical examples." />
+    <meta name="twitter:image" content="https://javadocs.protik.dev/favicon.png" />
+    <meta name="twitter:image:alt" content="Java Documentation - Week 4 Collections" />
+    <meta name="twitter:creator" content="@protikthedev" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://protikthedev.github.io/javaDocs/week-4/" />
+    
+    <link rel="shortcut icon" href="../favicon.png" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet" />
+
+    <!-- FontAwesome JS-->
+    <script defer src="../assets/fontawesome/js/all.min.js"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css" />
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css" />
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TCN8REREGW"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-TCN8REREGW');
+    </script>
+</head>
+
+<body>
+
+    <header class="header fixed-top">
+        <div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+                    <button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none"
+                        type="button">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <div class="site-logo">
+                        <a class="navbar-brand" href="index.html"><img class="logo-icon me-2" src="../favicon.png"
+                                alt="logo" width="50px" /><span class="logo-text">Java <span
+                                    class="text-alt">Documentation</span></span></a>
+                    </div>
+                </div>
+                <!--//docs-logo-wrapper-->
+                <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+                    <!-- Include Lunr.js -->
+                    <script src="https://unpkg.com/lunr/lunr.js"></script>
+                    <!-- Your search form -->
+                    <div class="top-search-box d-none d-lg-flex">
+                        <form class="search-form" id="searchForm">
+                            <input type="text" placeholder="Search the docs..." name="search"
+                                class="form-control search-input" id="searchInput" />
+                            <button type="submit" class="btn search-btn" value="Search">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+                        <li class="list-inline-item">
+                            <a href="https://github.com/protik-das-utso" target="_blank"><i
+                                    class="fa-brands fa-github fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="https://t.me/protikthedev" target="_blank"><i
+                                    class="fa-brands fa-telegram fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="http://facebook.com/protikthedeveloper" target="_blank"><i
+                                    class="fa-brands fa-facebook fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="https://www.youtube.com/@protikthedev" target="_blank"><i
+                                    class="fa-brands fa-youtube fa-fw"></i></a>
+                        </li>
+                    </ul>
+                    <!--//social-list-->
+                    <a href="https://t.me/protikthedev" target="_blank" class="btn btn-primary d-none d-lg-flex">Join
+                        Telegram</a>
+                </div>
+                <!--//docs-top-utilities-->
+            </div>
+            <!--//container-->
+        </div>
+        <!--//branding-->
+    </header>
+    <!--//header-->
+
+    <div class="docs-wrapper">
+
+        <div id="docs-sidebar" class="docs-sidebar">
+            <div class="top-search-box d-lg-none p-3">
+                <form class="search-form">
+                    <input type="text" placeholder="Search the docs..." name="search"
+                        class="form-control search-input" />
+                    <button type="submit" class="btn search-btn" value="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+            <nav id="docs-nav" class="docs-nav navbar">
+                <ul class="section-items list-unstyled nav flex-column pb-3">
+                    <li class="nav-item section-title">
+                        <a class="nav-link" href="../week-1/"><span class="theme-icon-holder me-2"><i
+                                    class="fas fa-angle-right"></i></span>Week 1</a>
+                    </li>
+                    <li class="nav-item section-title">
+                        <a class="nav-link" href="../week-2/"><span class="theme-icon-holder me-2"><i
+                                    class="fas fa-angle-right"></i></span>Week 2</a>
+                    </li>
+                    <li class="nav-item section-title">
+                        <a class="nav-link" href="../week-3/"><span class="theme-icon-holder me-2"><i
+                                    class="fas fa-angle-right"></i></span>Week 3</a>
+                    </li>
+                    <li class="nav-item section-title mt-3">
+                        <a class="nav-link active" href="#week-4"><span class="theme-icon-holder me-2"><i
+                                    class="fas fa-arrow-down"></i></span>Week 4</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-4-1">Collections Framework</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-4-r-1" b style="color: red;">Class 10.1 - Recording</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-4-2">List</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-4-3">Set</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scrollto" href="#item-4-4">Map</a>
+
+                </ul>
+            </nav>
+            <!--//docs-nav-->
+        </div>
+
+
+        <!--//docs-sidebar-->
+        <div class="docs-content">
+            <div class="container">
+                <article class="docs-article" id="week-4">
+                    <header class="docs-header">
+                        <h1 class="docs-heading">Week 4 - Collections Framework</h1>
+                        <!-- Search Results -->
+                        <div id="searchResults"></div>
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+                                if (typeof lunr === 'undefined') {
+                                    console.error('Lunr.js not found. Load https://unpkg.com/lunr/lunr.js before this script.');
+                                    return;
+                                }
+
+                                // ----------------------------
+                                // 1) Utilities
+                                // ----------------------------
+                                const scope = document.querySelector('.docs-content') || document;
+                                const isHeading = n => n && /^H[1-6]$/.test(n.tagName);
+                                const levelBoost = { H1: 12, H2: 8, H3: 5, H4: 3, H5: 2 };
+
+                                // Normalize for case/diacritics to keep searching standard & user-friendly
+                                const normalize = s =>
+                                    (s || '')
+                                        .normalize('NFKD')
+                                        .replace(/[\u0300-\u036f]/g, '')   // strip accents
+                                        .replace(/\s+/g, ' ')
+                                        .trim();
+
+                                function snippetFrom(el, limit = 260) {
+                                    let txt = '';
+                                    let n = el.nextElementSibling;
+                                    while (n && txt.length < limit) {
+                                        if (n.nodeType === 1) {
+                                            if (isHeading(n)) break;
+                                            txt += (n.textContent || '') + ' ';
+                                        }
+                                        n = n.nextElementSibling;
+                                    }
+                                    return txt.trim().substring(0, limit);
+                                }
+
+                                // ----------------------------
+                                // 2) Collect headings and build index
+                                // ----------------------------
+                                const headings = Array.from(scope.querySelectorAll('h1.docs-heading, h2, h3'));
+                                const docs = headings.map((h, i) => {
+                                    const id = h.id || `heading-${i}`;
+                                    if (!h.id) h.id = id;
+
+                                    const level = parseInt(h.tagName[1]);
+                                    const title = h.textContent || '';
+                                    const snippet = snippetFrom(h);
+
+                                    return {
+                                        id,
+                                        title: normalize(title),
+                                        snippet: normalize(snippet),
+                                        level,
+                                        element: h
+                                    };
+                                });
+
+                                if (docs.length === 0) {
+                                    console.warn('No h1.docs-heading, h2, or h3 found to index.');
+                                    return;
+                                }
+
+                                // Build Lunr index
+                                const idx = lunr(function () {
+                                    this.ref('id');
+                                    this.field('title', { boost: 10 });
+                                    this.field('snippet', { boost: 1 });
+                                    docs.forEach(doc => this.add(doc));
+                                });
+
+                                // ----------------------------
+                                // 3) Search functionality
+                                // ----------------------------
+                                function performSearch(query) {
+                                    if (!query.trim()) {
+                                        document.getElementById('searchResults').innerHTML = '';
+                                        return;
+                                    }
+
+                                    const results = idx.search(query);
+                                    const resultsContainer = document.getElementById('searchResults');
+
+                                    if (results.length === 0) {
+                                        resultsContainer.innerHTML = '<div class="alert alert-info">No results found.</div>';
+                                        return;
+                                    }
+
+                                    const html = results.slice(0, 10).map(result => {
+                                        const doc = docs.find(d => d.id === result.ref);
+                                        if (!doc) return '';
+
+                                        const boost = levelBoost[`H${doc.level}`] || 1;
+                                        const adjustedScore = (result.score * boost).toFixed(2);
+
+                                        return `
+                                            <div class="search-result" style="margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                                                <h5><a href="#${doc.id}" style="text-decoration: none;">${doc.element.textContent}</a></h5>
+                                                <p style="margin: 5px 0; color: #666; font-size: 0.9em;">${doc.snippet}</p>
+                                                <small style="color: #999;">Score: ${adjustedScore} | Level: H${doc.level}</small>
+                                            </div>
+                                        `;
+                                    }).join('');
+
+                                    resultsContainer.innerHTML = html;
+                                }
+
+                                // ----------------------------
+                                // 4) Attach to search inputs
+                                // ----------------------------
+                                const searchInputs = document.querySelectorAll('.search-input');
+                                searchInputs.forEach(input => {
+                                    input.addEventListener('input', e => performSearch(e.target.value));
+                                });
+
+                                console.log(`Lunr index built with ${docs.length} headings.`);
+                            });
+                        </script>
+                    </header>
+
+                    <section class="docs-section" id="item-4-1">
+                        <h2>Introduction to Java Collections Framework</h2>
+                        <p>
+                            The <strong>Java Collections Framework</strong> is a unified architecture for representing
+                            and manipulating collections.
+                            It includes:
+                        </p>
+                        <ul>
+                            <li><strong>List</strong> – Ordered, allows duplicates</li>
+                            <li><strong>Set</strong> – Unique elements, no duplicates</li>
+                            <li><strong>Map</strong> – Key-value pairs with unique keys</li>
+                        </ul>
+                    </section>
+
+                     <section class="docs-section" id="item-4-r-1">
+                        <h1 class="docs-heading">
+                            Class 10.1 - Recording
+                        </h1>
+                        <a href="https://www.youtube.com/watch?v=K67Uov_fMFQ" target="_blank" class="full-width-btn">
+                            ▶ Watch Video
+                        </a>
+                    </section>
+
+                    <!-- List -->
+                    <section class="docs-section" id="item-4-2">
+                        <h1 class="docs-heading">List</h1>
+
+                        <h2>1. What is a List in Java?</h2>
+                        <p>
+                            A <strong>List</strong> is an <strong>ordered</strong> collection that:
+                        </p>
+                        <ul>
+                            <li><strong>Maintains insertion order</strong></li>
+                            <li><strong>Allows duplicate elements</strong></li>
+                            <li>Provides <strong>index-based access</strong> (like arrays)</li>
+                        </ul>
+
+                        <p>Common List implementations:</p>
+                        <ul>
+                            <li><strong>ArrayList</strong> – Fast reading, backed by array</li>
+                            <li><strong>LinkedList</strong> – Fast insertion/removal, doubly linked</li>
+                            <li><strong>Vector</strong> – Legacy, thread-safe (rarely used)</li>
+                        </ul>
+
+                        <hr>
+
+                        <h2>2. Basic List Example</h2>
+
+                        <pre>
+<code>
+import java.util.*;
+
+public class ListExample {
+    public static void main(String[] args) {
+
+        // Create an ArrayList
+        List<String> fruits = new ArrayList<>();
+
+        // Add elements
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.add("Orange");
+        fruits.add("Banana"); // Duplicate allowed
+
+        // Access by index
+        System.out.println("First fruit: " + fruits.get(0));
+
+        // Size
+        System.out.println("Total fruits: " + fruits.size());
+
+        // Check existence
+        System.out.println("Contains Apple? " + fruits.contains("Apple"));
+
+        // Update element
+        fruits.set(1, "Mango");
+
+        // Remove element
+        fruits.remove("Orange");
+
+        // Iterate
+        System.out.println("\nIterating List:");
+        for (String fruit : fruits) {
+            System.out.println(fruit);
+        }
+    }
+}
+</code>
+</pre>
+
+                        <hr>
+
+                        <h2>3. ArrayList vs LinkedList</h2>
+
+                        <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; margin: 15px 0;">
+                            <tr style="background-color: #f0f0f0;">
+                                <th>Operation</th>
+                                <th>ArrayList</th>
+                                <th>LinkedList</th>
+                            </tr>
+                            <tr>
+                                <td>get(index)</td>
+                                <td>O(1) - Very Fast</td>
+                                <td>O(n) - Slow</td>
+                            </tr>
+                            <tr>
+                                <td>add/remove at end</td>
+                                <td>O(1)</td>
+                                <td>O(1)</td>
+                            </tr>
+                            <tr>
+                                <td>insert/remove in middle</td>
+                                <td>O(n) - Slow</td>
+                                <td>O(1) - Fast</td>
+                            </tr>
+                        </table>
+
+                        <h3>Use ArrayList when:</h3>
+                        <ul>
+                            <li>You frequently need random access (get by index)</li>
+                            <li>You mostly add at the end</li>
+                        </ul>
+
+                        <h3>Use LinkedList when:</h3>
+                        <ul>
+                            <li>You frequently insert/remove from the middle</li>
+                            <li>You don't need random access</li>
+                        </ul>
+
+                        <hr>
+
+                        <h2>4. Important List Methods</h2>
+                        <ul>
+                            <li><code>add(E)</code> – Add at end</li>
+                            <li><code>add(index, E)</code> – Insert at position</li>
+                            <li><code>get(index)</code> – Access element</li>
+                            <li><code>set(index, E)</code> – Update element</li>
+                            <li><code>remove(index)</code> – Remove by index</li>
+                            <li><code>remove(Object)</code> – Remove first occurrence</li>
+                            <li><code>contains(E)</code> – Check if exists</li>
+                            <li><code>size()</code> – Number of elements</li>
+                            <li><code>clear()</code> – Remove all</li>
+                            <li><code>addAll(Collection)</code> – Add multiple</li>
+                            <li><code>subList(from, to)</code> – Get portion of list</li>
+                        </ul>
+
+                        <hr>
+
+                        <h2>5. Best Practices for List</h2>
+                        <ul>
+                            <li>Use <code>List&lt;String&gt;</code> interface type, not implementation</li>
+                            <li>Prefer ArrayList unless you need frequent insert/remove</li>
+                            <li>Use Iterator for safe removal during iteration</li>
+                            <li>Always use generics: <code>new ArrayList&lt;String&gt;()</code></li>
+                        </ul>
+                    </section>
+
+                    <!-- Set -->
+                    <section class="docs-section" id="item-4-3">
+                        <h1 class="docs-heading">Set</h1>
+
+                        <h2>1. What is a Set in Java?</h2>
+                        <p>
+                            A <strong>Set</strong> is a collection that:
+                        </p>
+                        <ul>
+                            <li><strong>Does NOT allow duplicate elements</strong></li>
+                            <li>Does NOT maintain index</li>
+                            <li>May or may not maintain order</li>
+                        </ul>
+
+                        <p>Common Set implementations:</p>
+                        <ul>
+                            <li><strong>HashSet</strong> – Fastest, no ordering (O(1) average)</li>
+                            <li><strong>LinkedHashSet</strong> – Maintains insertion order</li>
+                            <li><strong>TreeSet</strong> – Sorted order (O(log n))</li>
+                        </ul>
+
+                        <hr>
+
+                        <h2>2. Basic Set Example</h2>
+
+                        <pre>
+<code>
+import java.util.*;
+
+public class SetExample {
+    public static void main(String[] args) {
+
+        // Create a HashSet
+        Set<String> fruits = new HashSet<>();
+
+        // Add elements
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.add("Orange");
+        fruits.add("Banana"); // Duplicate ignored
+
+        // Check existence
+        System.out.println("Contains Apple? " + fruits.contains("Apple"));
+
+        // Remove element
+        fruits.remove("Orange");
+
+        // Size
+        System.out.println("Size: " + fruits.size());
+
+        // Iterate
+        System.out.println("\nSet contents:");
+        for (String fruit : fruits) {
+            System.out.println(fruit);
+        }
+    }
+}
+</code>
+</pre>
+
+                        <hr>
+
+                        <h2>3. HashSet vs LinkedHashSet vs TreeSet</h2>
+
+                        <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; margin: 15px 0;">
+                            <tr style="background-color: #f0f0f0;">
+                                <th>Feature</th>
+                                <th>HashSet</th>
+                                <th>LinkedHashSet</th>
+                                <th>TreeSet</th>
+                            </tr>
+                            <tr>
+                                <td>Order</td>
+                                <td>No</td>
+                                <td>Insertion order</td>
+                                <td>Sorted (ascending)</td>
+                            </tr>
+                            <tr>
+                                <td>Speed</td>
+                                <td>O(1)</td>
+                                <td>O(1)</td>
+                                <td>O(log n)</td>
+                            </tr>
+                            <tr>
+                                <td>Null allowed?</td>
+                                <td>Yes</td>
+                                <td>Yes</td>
+                                <td>No</td>
+                            </tr>
+                        </table>
+
+                        <h3>When to Use:</h3>
+                        <ul>
+                            <li><strong>HashSet:</strong> When speed is critical and order doesn't matter</li>
+                            <li><strong>LinkedHashSet:</strong> When you need insertion order preserved</li>
+                            <li><strong>TreeSet:</strong> When you need sorted data</li>
+                        </ul>
+
+                        <hr>
+
+                        <h2>4. Important Set Methods</h2>
+                        <ul>
+                            <li><code>add(E)</code> – Add element (ignores duplicates)</li>
+                            <li><code>remove(E)</code> – Remove element</li>
+                            <li><code>contains(E)</code> – Check if exists</li>
+                            <li><code>size()</code> – Number of elements</li>
+                            <li><code>isEmpty()</code> – Check if empty</li>
+                            <li><code>clear()</code> – Remove all</li>
+                            <li><code>addAll(Collection)</code> – Add multiple</li>
+                            <li><code>retainAll(Collection)</code> – Intersection</li>
+                            <li><code>removeAll(Collection)</code> – Difference</li>
+                        </ul>
+
+                        <hr>
+
+                        <h2>5. Set Operations</h2>
+
+                        <pre>
+<code>
+Set<Integer> set1 = new HashSet<>(Arrays.asList(1, 2, 3, 4, 5));
+Set<Integer> set2 = new HashSet<>(Arrays.asList(4, 5, 6, 7, 8));
+
+// Union (combine both)
+Set<Integer> union = new HashSet<>(set1);
+union.addAll(set2);  // [1, 2, 3, 4, 5, 6, 7, 8]
+
+// Intersection (common elements)
+Set<Integer> intersection = new HashSet<>(set1);
+intersection.retainAll(set2);  // [4, 5]
+
+// Difference (in set1 but not in set2)
+Set<Integer> difference = new HashSet<>(set1);
+difference.removeAll(set2);  // [1, 2, 3]
+</code>
+</pre>
+
+                        <hr>
+
+                        <h2>6. Best Practices for Set</h2>
+                        <ul>
+                            <li>Use <code>Set&lt;String&gt;</code> interface type</li>
+                            <li>Prefer HashSet for performance</li>
+                            <li>Sets automatically handle duplicates</li>
+                            <li>Use TreeSet when sorted data needed</li>
+                        </ul>
+                    </section>
+
+                    <!-- Map -->
+                    <section class="docs-section" id="item-4-4">
+                        <h1 class="docs-heading">Map</h1>
+
+                        <h2>1. What is a Map in Java?</h2>
+                        <p>
+                            A <strong>Map</strong> stores data as <strong>key → value</strong> pairs:
+                        </p>
+                        <ul>
+                            <li><strong>Keys are unique</strong></li>
+                            <li>Values may be duplicated</li>
+                            <li>Access values using keys, not index</li>
+                        </ul>
+
+                        <p>Common Map implementations:</p>
+                        <ul>
+                            <li><strong>HashMap</strong> – Fastest, no ordering (O(1) average)</li>
+                            <li><strong>LinkedHashMap</strong> – Maintains insertion order</li>
+                            <li><strong>TreeMap</strong> – Sorted by key (O(log n))</li>
+                        </ul>
+
+                        <hr>
+
+                        <h2>2. Basic Map Example</h2>
+
+                        <pre>
+<code>
+import java.util.*;
+
+public class MapExample {
+    public static void main(String[] args) {
+
+        // Create a HashMap
+        Map<String, Integer> marks = new HashMap<>();
+
+        // Add key-value pairs
+        marks.put("Alice", 85);
+        marks.put("Bob", 92);
+        marks.put("Charlie", 78);
+
+        // Get value by key
+        System.out.println("Bob's marks: " + marks.get("Bob"));
+
+        // Check key
+        System.out.println("Has Alice? " + marks.containsKey("Alice"));
+
+        // Update value
+        marks.put("Bob", 95); // Updates Bob's value
+
+        // Remove entry
+        marks.remove("Charlie");
+
+        // Size
+        System.out.println("Total entries: " + marks.size());
+
+        // Iterate through all entries
+        System.out.println("\nAll marks:");
+        for (Map.Entry<String, Integer> entry : marks.entrySet()) {
+            System.out.println(entry.getKey() + " → " + entry.getValue());
+        }
+    }
+}
+</code>
+</pre>
+
+                        <hr>
+
+                        <h2>3. HashMap vs LinkedHashMap vs TreeMap</h2>
+
+                        <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; margin: 15px 0;">
+                            <tr style="background-color: #f0f0f0;">
+                                <th>Feature</th>
+                                <th>HashMap</th>
+                                <th>LinkedHashMap</th>
+                                <th>TreeMap</th>
+                            </tr>
+                            <tr>
+                                <td>Order</td>
+                                <td>No</td>
+                                <td>Insertion order</td>
+                                <td>Sorted by key</td>
+                            </tr>
+                            <tr>
+                                <td>Speed</td>
+                                <td>O(1)</td>
+                                <td>O(1)</td>
+                                <td>O(log n)</td>
+                            </tr>
+                            <tr>
+                                <td>Null key allowed?</td>
+                                <td>Yes</td>
+                                <td>Yes</td>
+                                <td>No</td>
+                            </tr>
+                        </table>
+
+                        <h3>When to Use:</h3>
+                        <ul>
+                            <li><strong>HashMap:</strong> For speed with no ordering requirement</li>
+                            <li><strong>LinkedHashMap:</strong> When insertion order matters</li>
+                            <li><strong>TreeMap:</strong> When sorted keys needed</li>
+                        </ul>
+
+                        <hr>
+
+                        <h2>4. Important Map Methods</h2>
+                        <ul>
+                            <li><code>put(K, V)</code> – Add/update entry</li>
+                            <li><code>get(K)</code> – Retrieve value by key</li>
+                            <li><code>getOrDefault(K, V)</code> – Safe retrieval with default</li>
+                            <li><code>remove(K)</code> – Remove by key</li>
+                            <li><code>containsKey(K)</code> – Check key exists</li>
+                            <li><code>containsValue(V)</code> – Check value exists</li>
+                            <li><code>keySet()</code> – Get all keys as Set</li>
+                            <li><code>values()</code> – Get all values as Collection</li>
+                            <li><code>entrySet()</code> – Get key-value pairs</li>
+                            <li><code>size()</code> – Number of entries</li>
+                            <li><code>clear()</code> – Remove all entries</li>
+                        </ul>
+
+                        <hr>
+
+                        <h2>5. Iterating Through Maps</h2>
+
+                        <h3>Using entrySet() (Most Efficient)</h3>
+                        <pre>
+<code>
+for (Map.Entry<String, Integer> entry : marks.entrySet()) {
+    String name = entry.getKey();
+    Integer score = entry.getValue();
+    System.out.println(name + " → " + score);
+}
+</code>
+</pre>
+
+                        <h3>Using keySet()</h3>
+                        <pre>
+<code>
+for (String name : marks.keySet()) {
+    System.out.println(name + " → " + marks.get(name));
+}
+</code>
+</pre>
+
+                        <h3>Using values()</h3>
+                        <pre>
+<code>
+for (Integer score : marks.values()) {
+    System.out.println("Score: " + score);
+}
+</code>
+</pre>
+
+                        <h3>Using forEach() (Java 8+)</h3>
+                        <pre>
+<code>
+marks.forEach((name, score) -> {
+    System.out.println(name + " → " + score);
+});
+</code>
+</pre>
+
+                        <hr>
+
+                        <h2>6. Modern Map Methods (Java 8+)</h2>
+
+                        <h3>computeIfAbsent() - Compute if key missing</h3>
+                        <pre>
+<code>
+Map<String, List<String>> courses = new HashMap<>();
+
+// Add courses to students
+courses.computeIfAbsent("Alice", k -> new ArrayList<>()).add("Math");
+courses.computeIfAbsent("Alice", k -> new ArrayList<>()).add("Physics");
+courses.computeIfAbsent("Bob", k -> new ArrayList<>()).add("Chemistry");
+
+// Output: {Alice=[Math, Physics], Bob=[Chemistry]}
+</code>
+</pre>
+
+                        <h3>getOrDefault() - Safe value access</h3>
+                        <pre>
+<code>
+// Returns default value if key not found
+Integer score = marks.getOrDefault("David", 0);
+System.out.println("Score: " + score); // 0 if David not found
+</code>
+</pre>
+
+                        <h3>merge() - Merge values</h3>
+                        <pre>
+<code>
+// Count word occurrences
+Map<String, Integer> wordCount = new HashMap<>();
+String text = "hello world hello java";
+
+for (String word : text.split(" ")) {
+    wordCount.merge(word, 1, Integer::sum);
+}
+
+// Output: {hello=2, world=1, java=1}
+</code>
+</pre>
+
+                        <hr>
+
+                        <h2>7. Real-World Use Cases</h2>
+
+                        <h3>1. Caching</h3>
+                        <pre>
+<code>
+Map<Integer, String> cache = new HashMap<>();
+
+String getDataFromCache(int id) {
+    return cache.computeIfAbsent(id, key -> expensiveOperation(key));
+}
+</code>
+</pre>
+
+                        <h3>2. Grouping Data</h3>
+                        <pre>
+<code>
+// Group students by grade
+Map<String, List<String>> groupByGrade = new HashMap<>();
+
+groupByGrade.computeIfAbsent("A", k -> new ArrayList<>()).add("Alice");
+groupByGrade.computeIfAbsent("B", k -> new ArrayList<>()).add("Bob");
+groupByGrade.computeIfAbsent("A", k -> new ArrayList<>()).add("Charlie");
+</code>
+</pre>
+
+                        <h3>3. Frequency Counting</h3>
+                        <pre>
+<code>
+// Count character frequencies
+Map<Character, Integer> freqMap = new HashMap<>();
+String text = "hello";
+
+for (char c : text.toCharArray()) {
+    freqMap.merge(c, 1, Integer::sum);
+}
+
+// Output: {h=1, e=1, l=2, o=1}
+</code>
+</pre>
+
+                        <hr>
+
+                        <h2>8. Best Practices for Map</h2>
+                        <ul>
+                            <li>Use <code>Map&lt;K, V&gt;</code> interface type</li>
+                            <li>Prefer HashMap for speed</li>
+                            <li>Use <code>entrySet()</code> for iteration (most efficient)</li>
+                            <li>Use <code>getOrDefault()</code> instead of null checks</li>
+                            <li>Use <code>computeIfAbsent()</code> for complex values</li>
+                            <li>Avoid mutable objects as keys</li>
+                        </ul>
+                    </section>
+
+                </article>
+                <!--//docs-article-->
+
+            </div>
+            <!--//container-->
+        </div>
+        <!--//docs-content-->
+
+    </div>
+    <!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+
+</body>
+
+</html>

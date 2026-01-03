@@ -2,17 +2,45 @@
 <html lang="en">
 
 <head>
-    <title>
-        Java Documentation - Protik The DEV
-    </title>
+    <title>Week 2 - Java Methods, Arrays, Strings, Classes & Constructors | Java Tutorial</title>
 
     <!-- Meta -->
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Java Documentation For Software Developers" />
+    <meta name="description" content="Complete guide to Java methods, parameters, arrays, string manipulation, classes, objects, and constructors. Learn method overloading, varargs, array operations, and OOP fundamentals." />
+    <meta name="keywords" content="Java methods, Java parameters, Java arrays, Java strings, Java classes, Java objects, Java constructors, method overloading, Java varargs, array manipulation, string methods, StringBuilder, constructor types, Java OOP, object-oriented programming" />
     <meta name="author" content="Protik The DEV" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://protikthedev.github.io/javaDocs/week-2/" />
+    <meta property="og:title" content="Week 2 - Java Methods, Arrays, Classes & Constructors" />
+    <meta property="og:description" content="Master Java methods, arrays, strings, classes, objects, and constructors. Deep dive into OOP fundamentals with practical examples." />
+    <meta property="og:image" content="https://javadocs.protik.dev/favicon.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Java Documentation - Week 2" />
+    <meta property="og:article:author" content="Protik The DEV" />
+    <meta property="og:article:section" content="Java Programming" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://protikthedev.github.io/javaDocs/week-2/" />
+    <meta name="twitter:title" content="Week 2 - Java Methods, Arrays & OOP" />
+    <meta name="twitter:description" content="Learn Java methods, arrays, strings, classes, objects, and constructors with real-world examples." />
+    <meta name="twitter:image" content="https://javadocs.protik.dev/favicon.png" />
+    <meta name="twitter:image:alt" content="Java Documentation - Week 2" />
+    <meta name="twitter:creator" content="@protikthedev" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://protikthedev.github.io/javaDocs/week-2/" />
+    
     <link rel="shortcut icon" href="../favicon.png" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet" />
@@ -116,7 +144,7 @@
                 <ul class="section-items list-unstyled nav flex-column pb-3">
                     <li class="nav-item section-title">
                         <a class="nav-link" href="../week-1/"><span class="theme-icon-holder me-2"><i
-                                    class="fas fa-map-signs"></i></span>Week 1</a>
+                                    class="fas fa-angle-right"></i></span>Week 1</a>
                     </li>
                     <li class="nav-item section-title mt-3">
                         <a class="nav-link active" href="#week-2"><span class="theme-icon-holder me-2"><i
@@ -163,25 +191,14 @@
                     <li class="nav-item">
                         <a class="nav-link scrollto" href="#item-2-14">Constructors</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link scrollto" href="#item-2-15" b style="color: red;">Class 7 - Recording</a>
+                    <li class="nav-item section-title">
+                        <a class="nav-link" href="../week-3/"><span class="theme-icon-holder me-2"><i
+                                    class="fas fa-angle-right"></i></span>Week 3</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link scrollto" href="#item-2-16">Inheritance</a>
+                    <li class="nav-item section-title">
+                        <a class="nav-link" href="../week-4/"><span class="theme-icon-holder me-2"><i
+                                    class="fas fa-angle-right"></i></span>Week 4</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link scrollto" href="#item-2-17">Polymorphism</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link scrollto" href="#item-2-18">Encapsulation</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link scrollto" href="#item-2-19" b style="color: red;">Class 8 - Recording</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link scrollto" href="#item-2-20">Exception Handling & Custom Exceptions</a>
-                    </li>
-
                 </ul>
             </nav>
             <!--//docs-nav-->
@@ -1845,380 +1862,6 @@ public class Main {
 
 
                     </section>
-
-                    <section class="docs-section" id="item-2-15">
-                        <h1 class="docs-heading">
-                            Class 7 - Recording
-                        </h1>
-                        <a href="#" target="_blank" class="full-width-btn">
-                            ▶ Watch Video
-                        </a>
-
-                    </section>
-
-                    <!-- Inheritance -->
-                    <section class="docs-section" id="item-2-16">
-                        <h2>Inheritance in Java</h2>
-                        <p>Inheritance allows a subclass to acquire the properties and behaviors of a superclass. It
-                            promotes code reusability and method overriding.</p>
-
-                        <h3>Example:</h3>
-                        <pre>
-<code>
-class Animal {
-    void sound() {
-        System.out.println("Animals make sounds");
-    }
-}
-
-class Dog extends Animal {
-    void sound() {
-        System.out.println("Dog barks");
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        Dog d = new Dog();
-        d.sound(); // Output: Dog barks
-    }
-}
-</code>
-        </pre>
-
-                        <h3>Important Points:</h3>
-                        <ul>
-                            <li>Java does not support multiple inheritance with classes.</li>
-                            <li>All classes inherit from the Object class.</li>
-                            <li>Use <code>super</code> to access parent methods or constructors.</li>
-                        </ul>
-
-                        <h3>Related Exceptions:</h3>
-                        <pre>
-<code>
-// ClassCastException example
-Animal a = new Animal();
-Dog d = (Dog) a; // Throws ClassCastException
-</code>
-        </pre>
-                    </section>
-
-                    <!-- Polymorphism -->
-                    <section class="docs-section" id="item-2-17">
-                        <h2>Polymorphism in Java</h2>
-                        <p>Polymorphism means one interface, many implementations. It allows methods to behave
-                            differently based on the object.</p>
-
-                        <h3>1. Compile-time Polymorphism (Method Overloading)</h3>
-                        <pre>
-<code>
-class MathOps {
-    int add(int a, int b) { return a + b; }
-    double add(double a, double b) { return a + b; }
-}
-</code>
-        </pre>
-
-                        <h3>2. Runtime Polymorphism (Method Overriding)</h3>
-                        <pre>
-<code>
-class Bird {
-    void fly() {
-        System.out.println("Bird is flying");
-    }
-}
-
-class Eagle extends Bird {
-    void fly() {
-        System.out.println("Eagle flies high");
-    }
-}
-
-public class Test {
-    public static void main(String[] args) {
-        Bird b = new Eagle();
-        b.fly(); // Output: Eagle flies high
-    }
-}
-</code>
-        </pre>
-
-                        <h3>Important Points:</h3>
-                        <ul>
-                            <li>Method overloading is resolved at compile-time.</li>
-                            <li>Method overriding is resolved at runtime.</li>
-                            <li>Overridden methods must have the same signature.</li>
-                            <li>Return type can be covariant (subtype allowed).</li>
-                        </ul>
-
-                        <h3>Related Exceptions:</h3>
-                        <pre>
-<code>
-// Wrong downcasting -> ClassCastException
-Bird b = new Bird();
-Eagle e = (Eagle) b; // Throws ClassCastException
-</code>
-        </pre>
-                    </section>
-
-                    <!-- Encapsulation -->
-                    <section class="docs-section" id="item-2-18">
-                        <h2>Encapsulation in Java</h2>
-                        <p>Encapsulation wraps data (variables) and methods within a class and protects them from
-                            unauthorized access using private access modifiers.</p>
-
-                        <h3>Example:</h3>
-                        <pre>
-<code>
-class Student {
-    private String name;
-    private int age;
-
-    public String getName() { return name; }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public int getAge() { return age; }
-
-    public void setAge(int age) {
-        if (age > 0) {
-            this.age = age;
-        } else {
-            System.out.println("Invalid age");
-        }
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        Student s = new Student();
-        s.setName("John");
-        s.setAge(20);
-
-        System.out.println(s.getName());
-        System.out.println(s.getAge());
-    }
-}
-</code>
-        </pre>
-
-                        <h3>Important Points:</h3>
-                        <ul>
-                            <li>Use private variables and public getters/setters.</li>
-                            <li>Encapsulation protects data and enables validation.</li>
-                            <li>Improves maintainability and flexibility.</li>
-                        </ul>
-
-                        <h3>Related Exceptions:</h3>
-                        <pre>
-<code>
-// Custom exception in setter
-public void setAge(int age) {
-    if (age <= 0) {
-        throw new IllegalArgumentException("Age must be positive");
-    }
-    this.age = age;
-}
-</code>
-        </pre>
-                    </section>
-
-                    <section class="docs-section" id="item-2-19">
-                        <h1 class="docs-heading">
-                            Class 8 - Recording
-                        </h1>
-                        <a href="https://www.youtube.com/watch?v=WTYWRHlE75E" target="_blank" class="full-width-btn">
-                            ▶ Watch Video
-                        </a>
-                    </section>
-
-                    <section class="docs-section" id="item-2-20">
-                        <h1 class="docs-heading">
-                            Abstract Classes, Interfaces
-                        </h1>
-                        <p>Update Soon !!......</p>
-                    </section>
-
-                    <section class="docs-section" id="item-2-20">
-                        <h1 class="docs-heading">
-                            Class 9 - Recording
-                        </h1>
-                        <a href="https://www.youtube.com/watch?v=ZZLFbLY9iRM" target="_blank" class="full-width-btn">
-                            ▶ Watch Video
-                        </a>
-                    </section>
-
-                    <!-- Exception Handling & Custom Exceptions  -->
-                    <section class="docs-section" id="item-2-21">
-                        <h1 class="docs-heading">Exception Handling & Custom Exceptions</h1>
-
-                        <h2>1. What Is an Exception?</h2>
-                        <p>
-                            An <strong>exception</strong> is an event that interrupts normal program execution.
-                            Examples: dividing by zero, accessing a null variable, file not found, invalid user input.
-                            When an exception occurs, Java creates an exception object and <em>throws</em> it.
-                        </p>
-
-                        <h2>2. Exception Hierarchy (Very Important)</h2>
-                        <img src="https://lh5.googleusercontent.com/WqqNoyFEkZXfmZBBQjgIutY72_BUV6_By_BAe7Ih9u36HfelS3nTWQEYtdRUkQS32Tuhg9P9CUXo-jgvOpkO84vLm2viI4Od0BNustwONdMm7DKZnKC6kyVHyRJbsESLIPV4uBU"
-                            alt="" srcset="" style="max-width: 100%; height: auto;">
-
-                        <p>
-                            <strong>Checked exceptions</strong> are problems the programmer should anticipate (file not
-                            found, IO failure).<br>
-                            <strong>Unchecked exceptions</strong> indicate programming mistakes (null pointer, array
-                            overflow).<br>
-                            <strong>Errors</strong> are serious issues like memory leaks and should not be caught.
-                        </p>
-
-                        <h2>3. Basic try–catch Example</h2>
-                        <p>This example prevents crashing when dividing by zero.</p>
-                        <pre><code>public class Example1 {
-    public static void main(String[] args) {
-        try {
-            int result = 10 / 0;   // Throws ArithmeticException
-        } catch (ArithmeticException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-    }
-}</code></pre>
-                        <p><strong>Explanation:</strong> Code in the try block throws an exception. The catch handles it
-                            safely.</p>
-
-                        <h2>4. Multiple catch Blocks</h2>
-                        <p>
-                            Multiple catch blocks let you respond to different errors separately.
-                            Always catch <strong>specific exceptions first</strong>, then general ones.
-                        </p>
-                        <pre><code>try {
-    String text = null;
-    System.out.println(text.length());  // NullPointerException
-} catch (NullPointerException e) {
-    System.out.println("Null value found!");
-} catch (Exception e) {
-    System.out.println("Other error occurred");
-}</code></pre>
-                        <p><strong>Explanation:</strong> The most specific catch (NullPointerException) must appear
-                            above Exception.</p>
-
-                        <h2>5. finally Block</h2>
-                        <p><code>finally</code> runs whether or not an exception occurs. It is used for cleanup.</p>
-                        <pre><code>try {
-    int[] arr = {1, 2};
-    System.out.println(arr[5]);
-} catch (ArrayIndexOutOfBoundsException e) {
-    System.out.println("Index error!");
-} finally {
-    System.out.println("This always runs.");
-}</code></pre>
-                        <p><strong>Explanation:</strong> Use finally to release resources (files, DB connections).</p>
-
-                        <h2>6. throw and throws</h2>
-
-                        <h3>throw — manually create an exception</h3>
-                        <pre><code>public void checkAge(int age) {
-    if (age < 18) {
-        throw new IllegalArgumentException("Age must be 18+");
-    }
-}</code></pre>
-                        <p><strong>Explanation:</strong> Programmer enforces a validation rule manually.</p>
-
-                        <h3>throws — declare that a method may throw an exception</h3>
-                        <pre><code>public void readFile() throws IOException {
-    FileReader fr = new FileReader("data.txt");
-}</code></pre>
-                        <p><strong>Explanation:</strong> Caller MUST handle or re-declare checked exceptions.</p>
-
-                        <h2>7. Custom Exceptions</h2>
-                        <p>Define your own exception to create meaningful error messages for business logic.</p>
-
-                        <h3>Custom Checked Exception</h3>
-                        <pre><code>class InvalidAmountException extends Exception {
-    public InvalidAmountException(String message) {
-        super(message);
-    }
-}</code></pre>
-
-                        <h3>Using the Custom Exception</h3>
-                        <pre><code>public void withdraw(int amount) throws InvalidAmountException {
-    if (amount <= 0) {
-        throw new InvalidAmountException("Amount must be greater than 0");
-    }
-}</code></pre>
-                        <p><strong>Explanation:</strong> Custom exceptions help make errors meaningful and easier to
-                            handle.</p>
-
-                        <h2>8. try-with-resources (Must Learn)</h2>
-                        <p>
-                            Automatically closes resources like files, sockets, and DB connections.
-                            This is preferred over manually closing in finally.
-                        </p>
-                        <pre><code>try (FileReader fr = new FileReader("test.txt");
-     BufferedReader br = new BufferedReader(fr)) {
-
-    System.out.println(br.readLine());
-
-} catch (IOException e) {
-    System.out.println("File error: " + e.getMessage());
-}</code></pre>
-                        <p><strong>Explanation:</strong> The resources are automatically closed — no memory leaks.</p>
-
-                        <h2>9. Real-World Example (Service Layer in Web Apps)</h2>
-                        <p>Used in login, ordering, payment systems etc.</p>
-                        <pre><code>public User login(String username, String password)
-        throws InvalidCredentialsException, UserBlockedException {
-
-    User user = userRepo.find(username);
-
-    if (user == null) {
-        throw new InvalidCredentialsException("User does not exist");
-    }
-
-    if (user.isBlocked()) {
-        throw new UserBlockedException("User is blocked");
-    }
-
-    if (!user.getPassword().equals(password)) {
-        throw new InvalidCredentialsException("Wrong password");
-    }
-
-    return user;
-}</code></pre>
-                        <p><strong>Explanation:</strong>
-                            Each business rule creates a specific exception — very clean and testable design.
-                        </p>
-
-                        <h2>10. Important Concepts Every Developer Must Know</h2>
-                        <ul>
-                            <li><strong>Always catch specific exceptions</strong>, not Exception.</li>
-                            <li><strong>Never use empty catch blocks</strong> — they hide bugs.</li>
-                            <li><strong>Never catch Throwable or Error</strong> — system-level failures.</li>
-                            <li><strong>Create custom exceptions</strong> for business logic.</li>
-                            <li><strong>Log exceptions properly</strong> for debugging.</li>
-                            <li><strong>Do not use exceptions for normal flow</strong> (e.g., searching, validation).
-                            </li>
-                            <li><strong>Use try-with-resources</strong> for AutoCloseable objects.</li>
-                            <li><strong>Wrap low-level exceptions</strong> with meaningful messages.</li>
-                        </ul>
-
-                        <h2>11. Cheatsheet (Quick Revision)</h2>
-                        <ul>
-                            <li><code>try { } catch (E e) { }</code> — handle exceptions</li>
-                            <li><code>finally { }</code> — always runs</li>
-                            <li><code>throw new Exception("msg")</code> — manually throw</li>
-                            <li><code>method() throws IOException</code> — declare exception</li>
-                            <li><code>try(resource) { }</code> — auto-closes resources</li>
-                        </ul>
-
-                        <footer>
-                            <p>Created for: Protik Das Utso — Complete Java Exception Handling Guide</p>
-                        </footer>
-                    </section>
-
-
-
 
                     <!--//section-->
                 </article>
