@@ -575,6 +575,72 @@ public class SetExample {
                             <li><code>removeAll(Collection)</code> – Difference</li>
                         </ul>
 
+                        <h3>Set Methods Examples:</h3>
+                        <pre>
+<code>
+import java.util.*;
+
+public class SetMethodsDemo {
+    public static void main(String[] args) {
+
+        // Create a Set
+        Set<String> colors = new HashSet<>();
+
+        // 1. add(E) - Add element (ignores duplicates)
+        colors.add("Red");
+        colors.add("Green");
+        colors.add("Blue");
+        colors.add("Red");  // Duplicate - will be ignored
+        System.out.println("After add: " + colors);  // [Red, Green, Blue]
+
+        // 2. remove(E) - Remove element
+        colors.remove("Green");
+        System.out.println("After remove: " + colors);  // [Red, Blue]
+
+        // 3. contains(E) - Check if exists
+        boolean hasRed = colors.contains("Red");
+        System.out.println("Contains Red? " + hasRed);  // true
+        System.out.println("Contains Yellow? " + colors.contains("Yellow"));  // false
+
+        // 4. size() - Number of elements
+        System.out.println("Size: " + colors.size());  // 2
+
+        // 5. isEmpty() - Check if empty
+        System.out.println("Is empty? " + colors.isEmpty());  // false
+
+        // 6. addAll(Collection) - Add multiple elements
+        Set<String> moreColors = new HashSet<>(Arrays.asList("Yellow", "Purple", "Red"));
+        colors.addAll(moreColors);
+        System.out.println("After addAll: " + colors);  // [Red, Blue, Yellow, Purple]
+
+        // 7. clear() - Remove all elements
+        Set<String> tempSet = new HashSet<>(colors);
+        tempSet.clear();
+        System.out.println("After clear: " + tempSet);  // []
+        System.out.println("Is tempSet empty? " + tempSet.isEmpty());  // true
+
+        // 8. retainAll(Collection) - Intersection (keep only common elements)
+        Set<String> set1 = new HashSet<>(Arrays.asList("A", "B", "C", "D"));
+        Set<String> set2 = new HashSet<>(Arrays.asList("C", "D", "E", "F"));
+        set1.retainAll(set2);
+        System.out.println("Intersection (retainAll): " + set1);  // [C, D]
+
+        // 9. removeAll(Collection) - Difference (remove common elements)
+        Set<String> set3 = new HashSet<>(Arrays.asList("A", "B", "C", "D"));
+        Set<String> set4 = new HashSet<>(Arrays.asList("C", "D", "E", "F"));
+        set3.removeAll(set4);
+        System.out.println("Difference (removeAll): " + set3);  // [A, B]
+
+        // Practical Example: Remove duplicates from List
+        List<Integer> numbers = Arrays.asList(1, 2, 2, 3, 4, 4, 5);
+        Set<Integer> uniqueNumbers = new HashSet<>(numbers);
+        System.out.println("\nOriginal list: " + numbers);
+        System.out.println("Unique numbers: " + uniqueNumbers);  // [1, 2, 3, 4, 5]
+    }
+}
+</code>
+</pre>
+
                         <hr>
 
                         <h2>5. Set Operations</h2>
@@ -727,7 +793,132 @@ public class MapExample {
                             <li><code>entrySet()</code> – Get key-value pairs</li>
                             <li><code>size()</code> – Number of entries</li>
                             <li><code>clear()</code> – Remove all entries</li>
+                            <li><code>isEmpty()</code> – Check if empty</li>
+                            <li><code>putAll(Map)</code> – Add multiple entries</li>
+                            <li><code>replace(K, V)</code> – Replace existing value</li>
+                            <li><code>remove(K, V)</code> – Remove if key-value matches</li>
                         </ul>
+
+                        <h3>Map Methods Examples:</h3>
+                        <pre>
+<code>
+import java.util.*;
+
+public class MapMethodsDemo {
+    public static void main(String[] args) {
+
+        // Create a Map
+        Map<String, Integer> studentGrades = new HashMap<>();
+
+        // 1. put(K, V) - Add/update entry
+        studentGrades.put("Alice", 85);
+        studentGrades.put("Bob", 92);
+        studentGrades.put("Charlie", 78);
+        System.out.println("After put: " + studentGrades);
+        // {Alice=85, Bob=92, Charlie=78}
+
+        // Update existing value
+        studentGrades.put("Bob", 95);  // Updates Bob's grade
+        System.out.println("After update: " + studentGrades);
+        // {Alice=85, Bob=95, Charlie=78}
+
+        // 2. get(K) - Retrieve value by key
+        Integer aliceGrade = studentGrades.get("Alice");
+        System.out.println("Alice's grade: " + aliceGrade);  // 85
+        System.out.println("David's grade: " + studentGrades.get("David"));  // null
+
+        // 3. getOrDefault(K, V) - Safe retrieval with default
+        Integer davidGrade = studentGrades.getOrDefault("David", 0);
+        System.out.println("David's grade (with default): " + davidGrade);  // 0
+
+        // 4. remove(K) - Remove by key
+        studentGrades.remove("Charlie");
+        System.out.println("After remove: " + studentGrades);
+        // {Alice=85, Bob=95}
+
+        // 5. remove(K, V) - Remove only if key-value matches
+        studentGrades.remove("Alice", 90);  // Won't remove (value doesn't match)
+        System.out.println("After failed remove: " + studentGrades);
+        studentGrades.remove("Alice", 85);  // Will remove (exact match)
+        System.out.println("After successful remove: " + studentGrades);
+        // {Bob=95}
+
+        // Add more data for examples
+        studentGrades.put("Alice", 85);
+        studentGrades.put("Charlie", 78);
+        studentGrades.put("Diana", 88);
+
+        // 6. containsKey(K) - Check if key exists
+        boolean hasAlice = studentGrades.containsKey("Alice");
+        System.out.println("\nContains Alice? " + hasAlice);  // true
+        System.out.println("Contains Eve? " + studentGrades.containsKey("Eve"));  // false
+
+        // 7. containsValue(V) - Check if value exists
+        boolean hasGrade85 = studentGrades.containsValue(85);
+        System.out.println("Contains grade 85? " + hasGrade85);  // true
+        System.out.println("Contains grade 100? " + studentGrades.containsValue(100));  // false
+
+        // 8. size() - Number of entries
+        System.out.println("\nTotal students: " + studentGrades.size());  // 4
+
+        // 9. isEmpty() - Check if empty
+        System.out.println("Is map empty? " + studentGrades.isEmpty());  // false
+
+        // 10. keySet() - Get all keys as Set
+        Set<String> students = studentGrades.keySet();
+        System.out.println("\nAll students: " + students);
+        // [Alice, Bob, Charlie, Diana]
+
+        // 11. values() - Get all values as Collection
+        Collection<Integer> grades = studentGrades.values();
+        System.out.println("All grades: " + grades);
+        // [85, 95, 78, 88]
+
+        // 12. entrySet() - Get key-value pairs
+        System.out.println("\nAll entries:");
+        for (Map.Entry<String, Integer> entry : studentGrades.entrySet()) {
+            System.out.println(entry.getKey() + " → " + entry.getValue());
+        }
+
+        // 13. putAll(Map) - Add multiple entries
+        Map<String, Integer> newStudents = new HashMap<>();
+        newStudents.put("Eve", 91);
+        newStudents.put("Frank", 82);
+        studentGrades.putAll(newStudents);
+        System.out.println("\nAfter putAll: " + studentGrades);
+        // {Alice=85, Bob=95, Charlie=78, Diana=88, Eve=91, Frank=82}
+
+        // 14. replace(K, V) - Replace existing value
+        studentGrades.replace("Bob", 98);
+        System.out.println("After replace: " + studentGrades.get("Bob"));  // 98
+
+        // replace(K, oldV, newV) - Replace only if old value matches
+        boolean replaced = studentGrades.replace("Alice", 85, 90);
+        System.out.println("Replaced Alice? " + replaced);  // true
+        System.out.println("Alice's new grade: " + studentGrades.get("Alice"));  // 90
+
+        // 15. clear() - Remove all entries
+        Map<String, Integer> tempMap = new HashMap<>(studentGrades);
+        tempMap.clear();
+        System.out.println("\nAfter clear: " + tempMap);  // {}
+        System.out.println("Is tempMap empty? " + tempMap.isEmpty());  // true
+
+        // Practical Example: Count word frequencies
+        System.out.println("\n--- Word Frequency Counter ---");
+        String text = "java is great java is powerful java is fun";
+        Map<String, Integer> wordCount = new HashMap<>();
+
+        for (String word : text.split(" ")) {
+            // Get current count, default to 0, then add 1
+            wordCount.put(word, wordCount.getOrDefault(word, 0) + 1);
+        }
+
+        System.out.println("Word frequencies: " + wordCount);
+        // {java=3, is=3, great=1, powerful=1, fun=1}
+    }
+}
+</code>
+</pre>
 
                         <hr>
 
